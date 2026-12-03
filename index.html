@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Analyzer powered by a Decision Tree model trained in Google Colab.">
+  <title>Student Performance Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Student<span class="brand-light">Analyzer</span></span></a>
+    <span class="top-note">Machine Learning · Academic Insights</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">STUDENT PERFORMANCE ANALYTICS</p>
+        <h1>Understand performance.<br><em>Support progress.</em></h1>
+        <p class="hero-copy">Explore exam trends and estimate a student's mathematics score using a trained machine learning model.</p>
+      </div>
+      <div class="hero-stat"><span class="hero-stat-label">MODEL</span><strong>Decision Tree</strong><span>Regression · JSON-powered</span></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">OVERVIEW</p><h2>Dataset snapshot</h2></div>
+      <span class="dataset-tag">Kaggle · Students Performance in Exams</span>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span class="stat-label">Students</span><strong>1,000</strong><span class="stat-foot">Records in source dataset</span></article>
+      <article class="stat-card"><span class="stat-label">Math average</span><strong>66.09</strong><span class="stat-foot">Out of 100 marks</span></article>
+      <article class="stat-card"><span class="stat-label">Reading average</span><strong>69.17</strong><span class="stat-foot">Out of 100 marks</span></article>
+      <article class="stat-card"><span class="stat-label">Writing average</span><strong>68.05</strong><span class="stat-foot">Out of 100 marks</span></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">SUBJECT COMPARISON</p><h3>Average exam scores</h3></div><span class="small-pill">/ 100</span></div>
+        <div class="chart" role="img" aria-label="Average scores: mathematics 66.09, reading 69.17, writing 68.05">
+          <div class="bar-row"><span>Mathematics</span><div class="bar-track"><div class="bar math-bar" style="width:66.09%"></div></div><b>66.09</b></div>
+          <div class="bar-row"><span>Reading</span><div class="bar-track"><div class="bar reading-bar" style="width:69.17%"></div></div><b>69.17</b></div>
+          <div class="bar-row"><span>Writing</span><div class="bar-track"><div class="bar writing-bar" style="width:68.05%"></div></div><b>68.05</b></div>
+        </div>
+        <p class="chart-note">Dataset-wide averages calculated during the Colab exploration phase.</p>
+      </article>
+
+      <article class="panel model-panel">
+        <p class="eyebrow">MODEL PERFORMANCE</p><h3>Test-set evaluation</h3>
+        <div class="metric"><span>Mean Absolute Error</span><strong>4.90</strong></div>
+        <div class="metric"><span>Root Mean Squared Error</span><strong>6.35</strong></div>
+        <div class="metric"><span>R² score</span><strong>0.8343</strong></div>
+        <p class="chart-note">Evaluated on a held-out test set of 200 records. These are evaluation metrics, not a guarantee for an individual prediction.</p>
+      </article>
+    </section>
+
+    <section class="section-heading prediction-heading">
+      <div><p class="eyebrow">INTERACTIVE PREDICTION</p><h2>Estimate mathematics performance</h2><p class="section-copy">Enter the student's details and reading/writing scores. The app uses the exported model; it does not train a new model.</p></div>
+      <span id="model-status" class="status loading">Checking model…</span>
+    </section>
+
+    <section class="prediction-layout">
+      <form id="prediction-form" class="panel form-panel" novalidate>
+        <div class="form-grid">
+          <label>Gender<select id="gender" required><option value="">Select gender</option></select></label>
+          <label>Race / ethnicity<select id="race" required><option value="">Select group</option></select></label>
+          <label class="full">Parental level of education<select id="education" required><option value="">Select education level</option></select></label>
+          <label>Lunch<select id="lunch" required><option value="">Select lunch type</option></select></label>
+          <label>Test preparation course<select id="preparation" required><option value="">Select status</option></select></label>
+          <label>Reading score <small>(0–100)</small><input id="reading" type="number" min="0" max="100" step="1" placeholder="e.g. 75" required></label>
+          <label>Writing score <small>(0–100)</small><input id="writing" type="number" min="0" max="100" step="1" placeholder="e.g. 80" required></label>
+        </div>
+        <p id="error-message" class="error-message" role="alert" aria-live="polite"></p>
+        <button id="predict-button" class="primary-button" type="submit" disabled>Predict mathematics score <span>→</span></button>
+        <p class="form-footnote">The prediction is an estimate based on patterns in the training dataset.</p>
+      </form>
+
+      <aside class="panel result-panel" aria-live="polite">
+        <p class="eyebrow">PREDICTION RESULT</p>
+        <div id="empty-result" class="empty-result"><div class="result-icon">↗</div><h3>Your result will appear here</h3><p>Complete the form and select Predict to estimate the mathematics score.</p></div>
+        <div id="prediction-result" class="prediction-result hidden">
+          <span class="result-label">Predicted mathematics score</span>
+          <div class="score-line"><strong id="predicted-score">—</strong><span>/ 100</span></div>
+          <div class="result-track"><div id="score-fill" class="result-fill"></div></div>
+          <span id="performance-category" class="category-chip">—</span>
+          <p id="result-explanation" class="result-explanation"></p>
+        </div>
+      </aside>
+    </section>
+    <footer><span>Student Performance Analyzer</span><span>Educational project · Predictions are estimates, not official grades.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
